@@ -161,6 +161,72 @@ footer li a{display:inline-block;padding:9px 0}
  form{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards svg{transition:none}}
+
+/* Visual flutuante */
+main{overflow-x:clip}
+:root{--bg:#fff;--sh:0 2px 6px #06286f14,0 22px 48px -14px #06286f3d;--sd:0 4px 10px #0003,0 30px 60px -18px #0008}
+.hc{--bg:#000}
+html{scroll-padding-top:128px}
+header{top:12px;width:min(1240px,calc(100% - 24px));margin:12px auto -112px;border:0;border-radius:32px;background:#fffffff2;box-shadow:var(--sh)}
+header .in{min-height:88px;padding-inline:20px 22px}header img{height:104px;margin-block:-10px -14px;animation:boia 6s ease-in-out infinite}
+.m header .in{min-height:76px}.m header img{height:92px}
+.m nav{top:calc(100% + 10px);border:0;border-radius:26px;box-shadow:var(--sh);padding:14px}
+.wv{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(34px,6vw,90px);max-width:none;pointer-events:none}
+.hero,.big-s,.cons,.sell,.onde{position:relative}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,50%);background:radial-gradient(circle at 74% 46%,#3f86f2 0,#1552c4 30%,#0a3a9e 58%,#06286f 100%);overflow:hidden;min-height:min(880px,100vh);align-items:center}
+.hero>div:first-child{padding-block:170px 120px;position:relative;z-index:2}
+.palco{position:relative;aspect-ratio:1;width:min(100%,680px);justify-self:center;margin-top:70px;padding:0!important;display:block!important}
+.palco .selo{position:absolute;inset:14%;width:72%;height:auto;z-index:2;animation:boia 7s ease-in-out infinite}
+.fl{position:absolute;left:var(--x);top:var(--y);width:var(--w);translate:0 calc(var(--s,0)*var(--d)*1px);z-index:var(--z,1)}
+.fl>*{width:100%;height:auto;transform:rotate(var(--r));animation:nada var(--t) ease-in-out var(--a,0s) infinite}
+.gota{border-radius:50%;aspect-ratio:1;background:radial-gradient(circle at 32% 28%,#fff 0 7%,#ffffff55 12%,#ffffff14 55%,#ffffff66 100%)}
+@keyframes boia{50%{transform:translateY(-12px) rotate(-1deg)}}
+@keyframes nada{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-20px) rotate(calc(var(--r) + 5deg))}}
+.btn{box-shadow:0 10px 22px -8px #0007;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 16px 28px -8px #0008}.btn.alt{box-shadow:none}
+
+.hist{display:grid;gap:18px}.hist li,.hist li:last-child{border:0;border-radius:24px;background:var(--bg);box-shadow:var(--sh);padding:22px 26px;display:grid;grid-template-columns:58px 1fr;column-gap:20px;align-items:center}
+.hist li:nth-child(2){margin-left:clamp(0px,3vw,44px);margin-right:calc(-1*clamp(0px,1.5vw,22px))}.hist svg{grid-row:1/3;width:58px}.hist h3{margin:0 0 4px;align-self:end}.hist p{align-self:start}
+.road{background:none;padding-inline:clamp(12px,3vw,40px);padding-bottom:20px}.road ol{background:linear-gradient(160deg,#0f48b5,#06286f 65%);border-radius:36px;box-shadow:var(--sd);padding-block:44px 38px;max-width:1240px}
+.anda{animation:anda 5s ease-in-out infinite}.pista{animation:pista 1.6s linear infinite}
+@keyframes anda{0%,100%{transform:translate(-7px,0)}25%{transform:translate(0,-2px)}50%{transform:translate(8px,0)}75%{transform:translate(0,-2px)}}
+@keyframes pista{to{stroke-dashoffset:52}}
+.marks{gap:clamp(20px,3vw,36px);margin:42px 0 44px}.marks a{position:relative;border:0;border-radius:32px;background:var(--bg);box-shadow:var(--sh);min-height:270px;transition:transform .3s,box-shadow .3s}.marks a:hover{transform:translateY(-8px)}
+.marks a>img{height:clamp(110px,13vw,160px)}
+.big-s{overflow:hidden;background:linear-gradient(180deg,#1b8f26,#0d5c15)}.big-s .in{padding-block:clamp(90px,11vw,150px) 10px}.big-s hr{display:none}
+.esteira{display:flex;width:max-content;padding-block:46px clamp(70px,9vw,130px);animation:esteira 60s linear infinite}
+.esteira img{height:clamp(120px,15vw,190px);width:auto;max-width:none;margin-right:clamp(26px,4vw,60px);animation:nada var(--t) ease-in-out infinite}
+@keyframes esteira{to{transform:translateX(-50%)}}
+.sell{background:radial-gradient(ellipse 60% 50% at 20% 50%,#2a6fe0,#2a6fe000),linear-gradient(#0a3a9e,#06286f)}.sell .in{padding-block:clamp(70px,8vw,120px) clamp(100px,11vw,160px)}
+.who li{background:#ffffff24;border-radius:18px;box-shadow:0 12px 24px -12px #0006;padding:16px 18px}
+form{border-radius:32px;box-shadow:var(--sd)}input,select,textarea{border-radius:14px}.cons form{border:0;box-shadow:var(--sh)}
+.cons{background:linear-gradient(180deg,#e6f4de 40%,#fff)}.cons img{animation:boia 7s ease-in-out infinite;margin-inline:auto}
+#gmap{border:0;border-radius:32px;box-shadow:var(--sh)}.onde .in{padding-bottom:clamp(100px,12vw,170px)}.rota{background:var(--bg);border-radius:26px;box-shadow:var(--sh);padding:20px 26px;margin:-34px clamp(12px,4vw,50px) 0;position:relative}
+footer .flogo img{max-width:330px;animation:boia 7s ease-in-out infinite}
+
+.chead{background:radial-gradient(circle at 80% 0,#3f86f2,#0a3a9e 50%,#06286f);padding-block:clamp(140px,13vw,170px) 34px}.tabs a{background:#ffffff1a;border-color:#ffffff66}.tabs a.on{background:#fff;box-shadow:0 10px 20px -8px #0008}
+.cards{gap:26px;padding-block:clamp(36px,5vw,70px)}.cards a{border-radius:34px;padding:30px;min-height:350px;box-shadow:0 26px 48px -18px #0007;transition:transform .3s}.cards a:hover{transform:translateY(-10px)}
+.trio{display:flex;justify-content:center;align-items:center;margin:auto;padding-top:22px}.trio img{height:170px;width:auto;margin-inline:-12px;animation:nada var(--t) ease-in-out infinite}.trio img:nth-child(2){height:200px;z-index:1}
+.pulps,.prods{gap:34px 22px}.pulps li,.prods li{background:#fff;color:#10213f;border-radius:26px;padding:16px 16px 20px;box-shadow:0 22px 40px -18px #0009;transition:transform .3s}.pulps li:hover,.prods li:hover{transform:translateY(-8px)}
+.pulps li>img,.prods li>img{padding:4px;margin-bottom:12px;animation:boia var(--t,6s) ease-in-out infinite}.pulps li:nth-child(3n+1)>img,.prods li:nth-child(3n+1)>img{--t:5s}.pulps li:nth-child(3n)>img,.prods li:nth-child(3n)>img{--t:7s;animation-delay:-3s}
+.ph{background:#f1f5fc;color:#46546d}.logo{border-radius:30px;box-shadow:0 22px 40px -18px #0008}
+.legal{padding-top:150px}
+#zapf{position:fixed;right:18px;bottom:18px;z-index:10;width:64px;height:64px;border-radius:50%;background:#0f7a3d;color:#fff;display:grid;place-items:center;box-shadow:0 14px 28px -8px #000a;animation:boia 5s ease-in-out infinite}
+#ck{left:16px;right:16px;bottom:16px;border:0;border-radius:28px;box-shadow:var(--sd);max-width:1100px;margin-inline:auto}
+#a11y{border:0;border-radius:28px;box-shadow:var(--sd)}#a11y button{border-radius:14px}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ :root:not(.still) :is(.hist li,.road ol,.marks a,.two>.stack,form,#gmap,.cards a,.pulps li,.prods li,.big-s .slogan){animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}}
+@keyframes sobe{from{opacity:.25;translate:0 70px}}
+.still *,.still *::before{animation:none!important;transition:none!important}.still .fl>*{transform:rotate(var(--r))}
+.hc :is(.hero,.sell,.big-s,.chead,.road ol,.cons,header,.hist li,.rota,.marks a,.pulps li,.prods li){background:#000;color:#fff}.hc :is(header,.hist li,.rota,.pulps li,.prods li,#ck,.road ol){border:1.5px solid #fff!important}.hc .pulps li img,.hc .prods li img{background:#fff}.hc .ph{background:#000;color:#fff}.hc .marks a{background:#fff!important}.hc .wv{display:none}.hc .gota{display:none}.hc #zapf{background:#ff0;color:#000!important}
+.dalt .big-s{background:linear-gradient(180deg,#00608f,#003653)}
+@media(max-width:820px){.hist li:nth-child(2){margin-inline:0}}
+@media(max-width:640px){
+ .hero{min-height:0;grid-template-columns:minmax(0,1fr)}.palco{order:-1;width:min(100%,430px);margin-top:112px}.hero>div:first-child{padding-block:12px 90px}
+ .hist li{padding:18px 20px}.road ol{border-radius:26px;padding-inline:10px}.marks a{min-height:220px}.cards a,.cards a:nth-child(-n+2){min-height:310px}
+ .rota{margin-inline:12px;padding:18px}.pulps li,.prods li{border-radius:22px;padding:12px 12px 16px}.pulps,.prods{gap:20px 14px}.prods .ph{padding:8px;font-size:.875rem;text-align:center}
+ #zapf{width:58px;height:58px;right:14px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.fl{translate:none}}
 </style>
 </head>
 <body>
@@ -181,7 +247,8 @@ footer li a{display:inline-block;padding:9px 0}
   <p>Polpas de fruta, açaí, pães de queijo, frutas congeladas e gelos saborizados.</p>
   <div class="acts"><a class="btn" href="#vendedores">Fale com nossos vendedores</a><a class="btn alt" href="#catalogo">Ver catálogo</a></div>
  </div>
- <img src="img/selo-global-foods.webp" alt="Logo da Global Foods com as marcas Frutpres e ArteSucos" width="1148" height="1104">
+ <div class="palco" id="palco"><img class="selo" src="img/selo-global-foods.webp" alt="Logo da Global Foods com as marcas Frutpres e ArteSucos" width="1148" height="1104"></div>
+ <svg class="wv" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C260 110 470 -4 760 36S1220 96 1440 24V91H0Z" fill="var(--bg)"/></svg>
 </section>
 
 <section id="quem-somos">
@@ -192,9 +259,9 @@ footer li a{display:inline-block;padding:9px 0}
    <p>Trabalhamos com polpas de fruta, açaí, panificação, frutas congeladas e gelos saborizados.</p>
   </div>
   <ul class="hist">
-    <li><h3>O que fazemos</h3><p>Representação e distribuição de alimentos</p></li>
-    <li><h3>Quem atendemos</h3><p>Supermercados, restaurantes, lanchonetes e pit dogs</p></li>
-    <li><h3>Onde estamos</h3><p>Goiânia, Goiás</p></li>
+    <li><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="29" fill="#0a3a9e"/><path d="M12 20h21v18H12zM35 26h7l5 6v6H35z" fill="#fff"/><circle cx="20" cy="39" r="4.500" fill="#fff" stroke="#0a3a9e" stroke-width="2"/><circle cx="40" cy="39" r="4.500" fill="#fff" stroke="#0a3a9e" stroke-width="2"/></svg><h3>O que fazemos</h3><p>Representação e distribuição de alimentos</p></li>
+    <li><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="29" fill="#137a1c"/><path d="M14 28h30v16H14z" fill="#fff"/><path d="M12 16h34l3 10a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0z" fill="#d9f2c8"/><path d="M32 33h7v11h-7z" fill="#137a1c"/></svg><h3>Quem atendemos</h3><p>Supermercados, restaurantes, lanchonetes e pit dogs</p></li>
+    <li><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="29" fill="#c9480a"/><path d="M29 12c-8 0-13 6-13 13 0 9 13 21 13 21s13-12 13-21c0-7-5-13-13-13z" fill="#fff"/><circle cx="29" cy="25" r="5" fill="#c9480a"/></svg><h3>Onde estamos</h3><p>Goiânia, Goiás</p></li>
   </ul>
  </div>
  <div class="road"><ol class="in" id="road"></ol></div>
@@ -206,7 +273,7 @@ footer li a{display:inline-block;padding:9px 0}
  <a class="btn" href="#catalogo">Ver catálogo de produtos</a>
 </div></section>
 
-<section class="big-s"><div class="in"><p class="slogan">Logística que aproxima qualidade até você.</p></div><hr></section>
+<section class="big-s"><div class="in"><p class="slogan">Logística que aproxima qualidade até você.</p></div><div class="esteira" id="esteira" aria-hidden="true"></div><svg class="wv" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C260 110 470 -4 760 36S1220 96 1440 24V91H0Z" fill="#0a3a9e"/></svg></section>
 
 <section class="sell" id="vendedores"><div class="in pad two">
  <div class="stack">
@@ -226,7 +293,7 @@ footer li a{display:inline-block;padding:9px 0}
   <button class="btn w">Preparar mensagem</button>
   <div class="out w" hidden aria-live="polite"></div>
  </form>
-</div></section>
+</div><svg class="wv" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C260 110 470 -4 760 36S1220 96 1440 24V91H0Z" fill="#e6f4de"/></svg></section>
 
 <section class="cons" id="consumidor-final"><div class="in pad two">
  <div>
@@ -250,7 +317,7 @@ footer li a{display:inline-block;padding:9px 0}
  <h2>Onde estamos</h2>
  <div id="gmap"></div>
  <div class="rota"><address id="end"></address><a class="btn" id="rota" target="_blank" rel="noopener">Como chegar</a></div>
-</div></section>
+</div><svg class="wv" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C260 110 470 -4 760 36S1220 96 1440 24V91H0Z" fill="var(--deep)"/></svg></section>
 </main>
 <main id="cat" hidden>
  <div class="chead"><div class="in"><h1 tabindex="-1">Catálogo</h1><p class="slogan">Logística que aproxima qualidade até você.</p><div class="tabs" id="tabs"></div></div></div>
@@ -305,6 +372,7 @@ footer li a{display:inline-block;padding:9px 0}
  <ul><li><a href="#quem-somos">Quem somos</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#vendedores">Vendedores</a></li><li><a href="#consumidor-final">Onde comprar</a></li><li><a href="#privacidade">Política de Privacidade</a></li><li><a href="#termos">Termos de Uso</a></li><li><a href="#cookies">Política de Cookies</a></li><li><a href="#reembolso">Política de Reembolso</a></li><li><button type="button" class="lk" data-ck>Preferências de cookies</button></li></ul>
 </div></footer>
 
+<a id="zapf" target="_blank" rel="noopener" aria-label="Falar com a Global Foods no WhatsApp"><svg viewBox="0 0 32 32" width="36" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11 19.700L3.300 29l6.500-1.700A13 13 0 1 0 16 3Z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M11.500 9.500c-1.500.8-1.900 2.700-.7 5 1.800 3.700 4.600 6.300 8 7.400 2.200.7 4-.3 4.200-2.300l-3.200-1.800-1.600 1.600c-2.100-.9-3.700-2.500-4.700-4.500l1.500-1.700-1.500-3.500z" fill="currentColor"/></svg></a>
 <button id="a11b" type="button" aria-label="Acessibilidade" title="Acessibilidade" aria-expanded="false" aria-controls="a11y"><svg viewBox="0 0 32 32" width="28" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.500"/><circle cx="16" cy="9" r="2.600" fill="currentColor"/><path d="M8 13.500l6 1.500v4l-2.500 6.500M24 13.500l-6 1.500v4l2.500 6.500M14 15h4v5h-4z" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="a11y" role="region" aria-label="Acessibilidade" hidden>
  <h2>Acessibilidade</h2>
@@ -312,6 +380,7 @@ footer li a{display:inline-block;padding:9px 0}
  <button type="button" data-t="hc" aria-pressed="false">Alto contraste</button>
  <button type="button" data-t="dalt" aria-pressed="false">Cores para daltonismo</button>
  <button type="button" data-t="ul" aria-pressed="false">Sublinhar links</button>
+ <button type="button" data-t="still" aria-pressed="false">Parar movimento</button>
  <button type="button" id="ler" aria-pressed="false">Ouvir a página</button>
  <button type="button" id="libras">Traduzir para Libras</button>
  <button type="button" id="zera">Voltar ao padrão</button>
@@ -344,19 +413,20 @@ const FRUTAS=[['Morango',''],['Amora',''],['Mirtilo',''],['Framboesa','']];
 const GELOS=[['Limão com sal','180 g','gelo-limao-com-sal.webp'],['Água de coco','180 g','gelo-agua-de-coco.webp'],['Maçã verde','180 g','gelo-maca-verde.webp'],['Morango','180 g','gelo-morango.webp']];
 const cube=(a,b=a)=>`<svg viewBox="0 0 120 104" aria-hidden="true"><ellipse cx="60" cy="92" rx="48" ry="9" fill="#06300a" opacity=".28"/><path d="M60 8L108 30L60 52L12 30Z" fill="${a}"/><path d="M60 8L108 30L60 52L12 30Z" fill="#fff" opacity=".38"/><path d="M12 30L60 52V94L12 72Z" fill="${a}"/><path d="M108 30L60 52V94L108 72Z" fill="${b}"/><path d="M108 30L60 52V94L108 72Z" fill="#000" opacity=".16"/><path d="M20 41L20 60M27 45V53" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg>`;
 const cam='<svg viewBox="0 0 48 40" width="44" aria-hidden="true"><path d="M6 10h9l4-6h10l4 6h9a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
-const prod=([n,t,img])=>`<li>${img?`<img src="img/produtos/${esc(img)}" alt="${esc(n+' '+t)}" loading="lazy">`:`<div class="ph">${cam}Foto em breve</div>`}<b>${esc(n)}</b>${t?`<span>${esc(t)}</span>`:''}</li>`;
+const foto=f=>'img/produtos/'+f;
+const prod=([n,t,img])=>`<li>${img?`<img src="${foto(esc(img))}" alt="${esc(n+' '+t)}" loading="lazy">`:`<div class="ph">${cam}Foto em breve</div>`}<b>${esc(n)}</b>${t?`<span>${esc(t)}</span>`:''}</li>`;
 const pulp=prod;
 const dot=(x,y,q,a,b)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${a}"/><path d="M${x+q} ${y}A${q} ${q} 0 0 1 ${x-q*.6} ${y+q*.8}A${q*1.25} ${q*1.25} 0 0 0 ${x+q} ${y}Z" fill="${b}"/><ellipse cx="${x-q*.35}" cy="${y-q*.42}" rx="${q*.24}" ry="${q*.15}" fill="#fff" opacity=".7"/>`;
-const at=(x,y,g)=>`<svg x="${x}" y="${y}" width="120" height="104" viewBox="0 0 120 104">${g}</svg>`;
-const three=(a,b,c)=>`<svg viewBox="0 0 270 160" aria-hidden="true">${at(75,0,cube(a))}${at(12,52,cube(b))}${at(138,52,cube(c))}</svg>`;
+// Fotos flutuando
+const trio=a=>`<div class="trio">${a.map((f,i)=>`<img src="${foto(f)}" alt="" style="--r:${[-9,2,10][i]}deg;--t:${[5,6,7][i]}s">`).join('')}</div>`;
 const logo=(f,a)=>`<div class="logo"><img src="img/${f}" alt="${a}"></div>`;
 // Categorias do catálogo. Para tirar uma, apague a linha dela.
 const CATS=[
-{id:'polpas',n:'Polpas de fruta congeladas',d:`${POLPAS.length} opções para sucos, vitaminas, sobremesas e drinques.`,logo:logo('frutpres.png','Frutpres'),list:`<ul class="pulps">${POLPAS.map(pulp).join('')}</ul>`,pic:three('#ffb81c','#dc2638','#5f9e34')},
-{id:'acais',n:'Açaís',d:'Em barra e em potes de três tamanhos.',logo:logo('frutpres.png','Frutpres'),list:`<ul class="prods">${ACAI.map(prod).join('')}</ul>`,pic:`<svg viewBox="0 0 270 160" aria-hidden="true"><path d="M70 52H200L186 150H84Z" fill="#fff"/><path d="M165 52H200L186 150H160Z" fill="#d9cbe3"/><path d="M70 52C74 14 112 26 128 12C150 4 196 20 200 52Z" fill="#7a3f9b"/><path d="M150 14C180 14 197 30 200 52H165C170 36 164 24 150 14Z" fill="#5d2b7a"/><rect x="62" y="46" width="146" height="13" rx="6.500" fill="#f3e9fa"/>${dot(122,100,14,'#4a2160','#2d0f3e')}${dot(148,100,14,'#4a2160','#2d0f3e')}${dot(135,122,14,'#58296f','#35124a')}</svg>`},
-{id:'panificacao',n:'Panificação',d:'Pão de queijo e biscoito de queijo congelados.',logo:logo('frutpres.png','Frutpres'),list:`<ul class="prods">${PAES.map(prod).join('')}</ul>`,pic:`<svg viewBox="0 0 270 160" aria-hidden="true">${dot(135,50,38,'#ffe39a','#e0932a')}${dot(82,92,40,'#ffe9b0','#e39a30')}${dot(186,92,40,'#ffe9b0','#e39a30')}${dot(134,104,42,'#fff0c4','#e8a43c')}<path d="M24 126H246C238 152 214 156 190 156H80C56 156 32 152 24 126Z" fill="#fff"/><path d="M24 126H246L242 136H28Z" fill="#d9dfeb"/></svg>`},
+{id:'polpas',n:'Polpas de fruta congeladas',d:`${POLPAS.length} opções para sucos, vitaminas, sobremesas e drinques.`,logo:logo('frutpres.png','Frutpres'),list:`<ul class="pulps">${POLPAS.map(pulp).join('')}</ul>`,pic:trio(['polpa-manga.webp','polpa-morango.webp','polpa-limao.webp'])},
+{id:'acais',n:'Açaís',d:'Em barra e em potes de três tamanhos.',logo:logo('frutpres.png','Frutpres'),list:`<ul class="prods">${ACAI.map(prod).join('')}</ul>`,pic:trio(['acai-5kg.webp','acai-2l.webp'])},
+{id:'panificacao',n:'Panificação',d:'Pão de queijo e biscoito de queijo congelados.',logo:logo('frutpres.png','Frutpres'),list:`<ul class="prods">${PAES.map(prod).join('')}</ul>`,pic:trio(['pao-de-queijo-400g.webp','pao-de-queijo.webp','biscoito-de-queijo.webp'])},
 {id:'frutas',n:'Frutas congeladas',d:'Morango, amora, mirtilo e framboesa.',logo:logo('artesucos.png','ArteSucos'),list:`<ul class="prods">${FRUTAS.map(prod).join('')}</ul>`,pic:`<svg viewBox="0 0 270 160" aria-hidden="true">${dot(196,54,24,'#4a62b8','#2b3f86')}${dot(226,96,24,'#4a62b8','#2b3f86')}${[[52,44],[78,44],[40,66],[65,66],[90,66],[52,88],[78,88],[65,108]].map(([x,y])=>dot(x,y,15,'#e23a62','#a81a40')).join('')}${[[168,92],[190,96],[157,114],[179,118],[201,118],[168,138],[190,138]].map(([x,y])=>dot(x,y,14,'#43214f','#260d30')).join('')}<path d="M128 152C104 142 92 116 98 98C104 84 118 84 128 90C138 84 152 84 158 98C164 116 152 142 128 152Z" fill="#dc2638"/><path d="M128 92L104 94L114 84L108 74L122 78L128 66L134 78L148 74L142 84L152 94Z" fill="#1c7a22"/>${[[114,106],[128,104],[142,106],[120,122],[136,122],[128,138]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="3" fill="#ffd95a"/>`).join('')}</svg>`},
-{id:'gelos',n:'Gelos saborizados',d:'Quatro sabores para drinques, sucos e refrigerantes.',logo:logo('prontim.png','Prontim'),list:`<ul class="prods">${GELOS.map(prod).join('')}</ul>`,pic:three('#8fd3f5','#a8e08a','#ff9fb0')}];
+{id:'gelos',n:'Gelos saborizados',d:'Quatro sabores para drinques, sucos e refrigerantes.',logo:logo('prontim.png','Prontim'),list:`<ul class="prods">${GELOS.map(prod).join('')}</ul>`,pic:trio(['gelo-agua-de-coco.webp','gelo-morango.webp','gelo-maca-verde.webp'])}];
 $('#tabs').innerHTML=[{id:'catalogo',n:'Todas'},...CATS].map(c=>`<a href="#${c.id}">${c.n}</a>`).join('');
 
 // Caminho do produto
@@ -367,8 +437,21 @@ const S=[
 ['Global Foods','Representação e entrega',`<rect x="34" y="48" width="140" height="92" rx="5" fill="#fff"/><path d="M34 122H174V135a5 5 0 0 1-5 5H39a5 5 0 0 1-5-5Z" fill="#cfdaf0"/><path d="M180 76H214L238 106V140H180Z" fill="#1c9427"/><path d="M190 84H210L225 106H190Z" fill="#cfe9ff"/><rect x="34" y="138" width="206" height="8" fill="#0d5c15"/><image href="img/selo-global-foods.webp" x="60" y="49" width="88" height="85"/>`],
 ['Pontos de venda','Mercados, padarias e restaurantes',`<rect x="48" y="62" width="184" height="88" fill="#e6edfb"/><rect x="204" y="62" width="28" height="88" fill="#b4c4e6"/>${Array.from({length:8},(_,i)=>`<path d="M${40+i*25} 62h25v22a12.500 12.500 0 0 1-25 0Z" fill="${i%2?'#fff':'#1c9427'}"/>`).join('')}<rect x="40" y="48" width="200" height="16" fill="#0d5c15"/><rect x="62" y="106" width="76" height="32" fill="#ffd27a"/><rect x="156" y="104" width="34" height="46" fill="#0a3a9e"/>`],
 ['Sua casa','O produto na sua mesa',`<path d="M74 88H206V150H74Z" fill="#fff3dc"/><path d="M178 88H206V150H178Z" fill="#e8cf9f"/><path d="M58 92L140 34L222 92Z" fill="#f3661a"/><path d="M140 34L222 92H190Z" fill="#c44a08"/><rect x="124" y="108" width="30" height="42" fill="#0a3a9e"/><rect x="88" y="104" width="24" height="22" fill="#ffd27a"/><rect x="238" y="112" width="8" height="38" fill="#6b4423"/><circle cx="242" cy="96" r="25" fill="#1c9427"/><path d="M267 96a25 25 0 0 1-40 20a30 30 0 0 0 36-34q4 6 4 14Z" fill="#0d5c15"/>`]];
-$('#road').innerHTML=S.map(([t,p,g])=>`<li><svg viewBox="0 0 280 176" aria-hidden="true">${g}<rect y="150" width="280" height="26" fill="#3b4c74"/><path d="M10 166H270" stroke="#fff" stroke-width="3" stroke-dasharray="26 26"/>${t==='Global Foods'?wheel(70)+wheel(206):''}</svg><h3>${t}</h3></li>`).join('');
+$('#road').innerHTML=S.map(([t,p,g])=>`<li><svg viewBox="0 0 280 176" aria-hidden="true">${t==='Global Foods'?'':g}<rect y="150" width="280" height="26" fill="#3b4c74"/><path d="M10 166H270" stroke="#fff" stroke-width="3" stroke-dasharray="26 26"${t==='Global Foods'?' class="pista"':''}/>${t==='Global Foods'?`<g class="anda">${g+wheel(70)+wheel(206)}</g>`:''}</svg><h3>${t}</h3></li>`).join('');
 
+
+// Produtos flutuando: [foto, x%, y%, largura%, giro, segundos, profundidade, na frente]
+const boiar=(el,a)=>el.insertAdjacentHTML('beforeend',a.map(([f,x,y,w,r,t,d,z],i)=>`<span class="fl" aria-hidden="true" style="--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--t:${t}s;--a:-${i*1.3}s;--d:${d};--z:${z||1}">${f?`<img src="${foto(f)}" alt="">`:'<i class="gota" style="display:block"></i>'}</span>`).join(''));
+boiar($('#palco'),[['polpa-manga.webp',1,8,21,-14,7,-.10],['gelo-morango.webp',82,2,12,14,6,-.16],['acai-2l.webp',73,70,25,8,8,-.22,3],['polpa-morango.webp',-3,66,23,12,6.5,-.18,3],['pao-de-queijo-400g.webp',45,82,16,-7,7.5,-.26,3],['gelo-agua-de-coco.webp',88,36,11,-10,7,-.08],['polpa-limao.webp',40,-3,17,8,8,-.05],
+[0,28,3,5,0,5,-.3],[0,70,12,4,0,6,-.35],[0,-2,45,6,0,7,-.3],[0,28,92,4,0,6,-.4],[0,92,64,5,0,8,-.3]]);
+boiar($('.marks a'),[['polpa-uva.webp',-3,56,19,-12,6,0],['polpa-maracuja.webp',84,-8,18,12,7,0]]);
+const fruta=(x,y,w,r,t,g)=>`<span class="fl" aria-hidden="true" style="--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--t:${t}s;--d:0"><svg viewBox="0 0 100 100">${g}</svg></span>`;
+const baga=(c,d)=>[[34,30],[52,24],[68,34],[26,48],[44,44],[62,50],[34,64],[52,66],[44,82]].map(([x,y])=>dot(x,y,13,c,d)).join('')+'<path d="M50 20C40 4 28 8 26 14c8 0 14 6 24 6s16-6 24-6C72 8 60 4 50 20Z" fill="#2c8a34"/>';
+const mirt=dot(50,52,36,'#5b76cc','#2b3f86')+'<path d="M50 30l5 9 10-1-6 8 6 8-10-1-5 9-5-9-10 1 6-8-6-8 10 1z" fill="#23346f"/>';
+$$('.marks a')[1].insertAdjacentHTML('beforeend',fruta(-4,58,21,-14,6.5,baga('#ef3f68','#a81a40'))+fruta(85,-10,17,10,7,mirt)+fruta(80,68,14,8,6,baga('#6a3f86','#3a1f55'))+fruta(9,-9,11,0,8,mirt));
+$('#esteira').innerHTML=[0,1].map(()=>['polpa-abacaxi.webp','gelo-limao-com-sal.webp','acai-5kg.webp','polpa-goiaba.webp','pao-de-queijo.webp','polpa-acerola.webp','gelo-maca-verde.webp','polpa-laranja.webp','biscoito-de-queijo.webp','polpa-graviola.webp','polpa-caju.webp','gelo-agua-de-coco.webp'].map((f,i)=>`<img src="${foto(f)}" alt="" style="--r:${[-8,6,-4,9][i%4]}deg;--t:${5+i%3}s">`).join('')).join('');
+addEventListener('scroll',()=>$('#palco').style.setProperty('--s',Math.min(scrollY,900)),{passive:true});
+$('#zapf').href=zap('Olá, Global Foods!');
 
 $('#redes').innerHTML=REDES.map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('');$('#redes').hidden=!REDES.length;
 $('#vend').innerHTML=`<a class="btn" href="${zap('Olá, Global Foods! Tenho uma empresa e quero falar com um vendedor.')}" target="_blank" rel="noopener">Fala com um de nossos vendedores</a>`;
@@ -382,10 +465,10 @@ $('#dono').textContent=`CNPJ ${CONTATO.cnpj}. ${CONTATO.endereco.join(', ')}.`;
 
 // Acessibilidade e cookies: preferências ficam só neste navegador
 const root=document.documentElement,get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let A=Object.assign({z:0,hc:false,dalt:false,ul:false},get('gf-acesso'));
+let A=Object.assign({z:0,hc:false,dalt:false,ul:false,still:false},get('gf-acesso'));
 const say=t=>$('#amsg').textContent=t;
 const compact=()=>root.classList.toggle('m',innerWidth/root.style.getPropertyValue('--fs')<1060);
-const paint=()=>{root.style.setProperty('--fs',1+A.z*.15);for(const k of['hc','dalt','ul']){root.classList.toggle(k,A[k]);$(`[data-t=${k}]`).setAttribute('aria-pressed',A[k])}compact()};
+const paint=()=>{root.style.setProperty('--fs',1+A.z*.15);for(const k of['hc','dalt','ul','still']){root.classList.toggle(k,A[k]);$(`[data-t=${k}]`).setAttribute('aria-pressed',A[k])}compact()};
 const setA=o=>{Object.assign(A,o);put('gf-acesso',A);paint()};
 paint();addEventListener('resize',compact);
 const panel=$('#a11y'),pb=$('#a11b'),showA=o=>{panel.hidden=!o;pb.setAttribute('aria-expanded',o)};
@@ -401,14 +484,14 @@ ler.onclick=()=>{
  parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(i===parts.length-1)u.onend=mudo;voz.speak(u)});
 };
 addEventListener('pagehide',mudo);
-$('#zera').onclick=()=>{setA({z:0,hc:false,dalt:false,ul:false});mudo();say('Padrão restaurado.')};
+$('#zera').onclick=()=>{setA({z:0,hc:false,dalt:false,ul:false,still:false});mudo();say('Padrão restaurado.')};
 // VLibras (governo federal): só carrega quando a pessoa pede
 $('#libras').onclick=()=>{
  if(window.VLibras)return say('O tradutor está no lado direito da tela.');
  say('Carregando o tradutor…');
  const d=document.createElement('div');d.setAttribute('vw','');d.className='enabled';d.innerHTML='<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';document.body.append(d);
  const j=document.createElement('script');j.src='https://vlibras.gov.br/app/vlibras-plugin.js';
- j.onload=()=>{const o=window.onload;new window.VLibras.Widget('https://vlibras.gov.br/app');if(window.onload&&window.onload!==o)window.onload();say('Toque no ícone de Libras no lado direito da tela.')};
+ j.onload=()=>{const o=window.onload;new window.VLibras.Widget('https://vlibras.gov.br/app');if(window.onload&&window.onload!==o)window.onload();say('Toque no ícone de Libras no lado direito da tela.');setTimeout(()=>showA(false),5000)};
  j.onerror=()=>{d.remove();j.remove();say('O tradutor de Libras não abre nesta prévia. Ele será testado no endereço definitivo do site.')};
  document.head.append(j);
 };
