@@ -2,5 +2,9 @@
   "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
   "name": "globalfoods-site",
   "compatibility_date": "2026-12-17",
-  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "apresentacao.globalfoodsgo.com.br", "custom_domain": true },
+    { "pattern": "www.apresentacao.globalfoodsgo.com.br", "custom_domain": true }
+  ]
 }
