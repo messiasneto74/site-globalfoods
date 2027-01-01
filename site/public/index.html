@@ -74,7 +74,7 @@ nav a:hover{background:#eaf0fb}nav a.on{background:var(--blue);color:#fff}
 .logo img{width:auto;height:118px;object-fit:contain}
 .word{font:800 2.5rem/1 Montserrat,Arial,sans-serif;color:var(--blue);min-height:120px;min-width:250px}
 .pulps,.prods{list-style:none;margin:0;padding:0;display:grid;gap:26px 16px}
-.pulps{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+.pulps{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .pulps li,.prods li{display:flex;flex-direction:column;line-height:1.3}
 .pulps img{aspect-ratio:205/230!important}
 .pulps span,.prods span{font-size:0.9375rem;margin-top:2px}
@@ -163,6 +163,7 @@ footer li a{display:inline-block;padding:9px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards svg{transition:none}}
 
 /* Visual flutuante */
+.pulps li>img.cena{object-fit:cover;padding:0;animation:none;border-radius:18px}.pulps li>img{aspect-ratio:1!important}
 main{overflow-x:clip}
 :root{--bg:#fff;--sh:0 2px 6px #06286f14,0 22px 48px -14px #06286f3d;--sd:0 4px 10px #0003,0 30px 60px -18px #0008}
 .hc{--bg:#000}
@@ -406,7 +407,7 @@ $$('[data-zap]').forEach(e=>e.innerHTML=`<a href="${zap('Olá, Global Foods!')}"
 
 // Produtos: ['Nome','Tamanho','foto em img/produtos/']. Sem foto, aparece "Foto em breve".
 const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
-const POLPAS=[['Abacaxi','100 g','polpa-abacaxi.webp'],['Abacaxi com hortelã','100 g','polpa-abacaxi-hortela.webp'],['Açaí','100 g','polpa-acai.webp'],['Acerola','100 g','polpa-acerola.webp'],['Acerola com laranja','100 g','polpa-acerola-laranja.webp'],['Acerola com mamão','1 kg','polpa-acerola-mamao.webp'],['Cajá','100 g','polpa-caja.webp'],['Caju','100 g','polpa-caju.webp'],['Cupuaçu','100 g','polpa-cupuacu.webp'],['Goiaba','100 g','polpa-goiaba.webp'],['Graviola','100 g','polpa-graviola.webp'],['Laranja','100 g','polpa-laranja.webp'],['Limão','100 g','polpa-limao.webp'],['Mamão','100 g','polpa-mamao.webp'],['Manga','100 g','polpa-manga.webp'],['Maracujá','100 g','polpa-maracuja.webp'],['Maracujá e mamão','1 kg','polpa-maracuja-mamao.webp'],['Morango','100 g','polpa-morango.webp'],['Pêssego','100 g','polpa-pessego.webp'],['Tamarindo','100 g','polpa-tamarindo.webp'],['Uva','100 g','polpa-uva.webp'],['Detox Energy Orange','100 g','polpa-energy-orange.webp'],['Detox Energy Green','100 g','polpa-energy-green.webp']];
+const POLPAS=[['Abacaxi','100 g','cena-abacaxi.webp'],['Abacaxi com hortelã','100 g','cena-abacaxi-hortela.webp'],['Açaí','100 g','cena-acai.webp'],['Acerola','100 g','cena-acerola.webp'],['Acerola com laranja','100 g','cena-acerola-laranja.webp'],['Caju','100 g','cena-caju.webp'],['Cupuaçu','100 g','cena-cupuacu.webp'],['Goiaba','100 g','cena-goiaba.webp'],['Graviola','100 g','cena-graviola.webp'],['Laranja','100 g','cena-laranja.webp'],['Limão','100 g','cena-limao.webp'],['Manga','100 g','cena-manga.webp'],['Maracujá','100 g','cena-maracuja.webp'],['Morango','100 g','cena-morango.webp'],['Tamarindo','100 g','cena-tamarindo.webp'],['Uva','100 g','cena-uva.webp'],['Acerola com mamão','1 kg','polpa-acerola-mamao.webp'],['Cajá','100 g','polpa-caja.webp'],['Mamão','100 g','polpa-mamao.webp'],['Maracujá e mamão','1 kg','polpa-maracuja-mamao.webp'],['Pêssego','100 g','polpa-pessego.webp'],['Detox Energy Orange','100 g','polpa-energy-orange.webp'],['Detox Energy Green','100 g','polpa-energy-green.webp']];
 const ACAI=[['Açaí em barra','Consulte os tamanhos'],['Açaí com guaraná','Pote de 1 litro (800 g)','acai-1l.webp'],['Açaí com guaraná','Pote de 2 litros (1,7 kg)','acai-2l.webp'],['Açaí com guaraná','Pote de 5 kg','acai-5kg.webp']];
 const PAES=[['Pão de queijo tradicional','400 g','pao-de-queijo-400g.webp'],['Pão de queijo tradicional','1 kg','pao-de-queijo.webp'],['Pão de queijo tradicional','2 kg','pao-de-queijo-2kg.webp'],['Biscoito de queijo','1 kg','biscoito-de-queijo.webp'],['Biscoito de queijo','2 kg','biscoito-de-queijo-2kg.webp']];
 const FRUTAS=[['Morango',''],['Amora',''],['Mirtilo',''],['Framboesa','']];
@@ -414,7 +415,7 @@ const GELOS=[['Limão com sal','180 g','gelo-limao-com-sal.webp'],['Água de coc
 const cube=(a,b=a)=>`<svg viewBox="0 0 120 104" aria-hidden="true"><ellipse cx="60" cy="92" rx="48" ry="9" fill="#06300a" opacity=".28"/><path d="M60 8L108 30L60 52L12 30Z" fill="${a}"/><path d="M60 8L108 30L60 52L12 30Z" fill="#fff" opacity=".38"/><path d="M12 30L60 52V94L12 72Z" fill="${a}"/><path d="M108 30L60 52V94L108 72Z" fill="${b}"/><path d="M108 30L60 52V94L108 72Z" fill="#000" opacity=".16"/><path d="M20 41L20 60M27 45V53" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg>`;
 const cam='<svg viewBox="0 0 48 40" width="44" aria-hidden="true"><path d="M6 10h9l4-6h10l4 6h9a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
 const foto=f=>'img/produtos/'+f;
-const prod=([n,t,img])=>`<li>${img?`<img src="${foto(esc(img))}" alt="${esc(n+' '+t)}" loading="lazy">`:`<div class="ph">${cam}Foto em breve</div>`}<b>${esc(n)}</b>${t?`<span>${esc(t)}</span>`:''}</li>`;
+const prod=([n,t,img])=>`<li>${img?`<img${img.startsWith('cena-')?' class="cena"':''} src="${foto(esc(img))}" alt="${esc(n+' '+t)}" loading="lazy">`:`<div class="ph">${cam}Foto em breve</div>`}<b>${esc(n)}</b>${t?`<span>${esc(t)}</span>`:''}</li>`;
 const pulp=prod;
 const dot=(x,y,q,a,b)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${a}"/><path d="M${x+q} ${y}A${q} ${q} 0 0 1 ${x-q*.6} ${y+q*.8}A${q*1.25} ${q*1.25} 0 0 0 ${x+q} ${y}Z" fill="${b}"/><ellipse cx="${x-q*.35}" cy="${y-q*.42}" rx="${q*.24}" ry="${q*.15}" fill="#fff" opacity=".7"/>`;
 // Fotos flutuando
@@ -422,7 +423,7 @@ const trio=a=>`<div class="trio">${a.map((f,i)=>`<img src="${foto(f)}" alt="" st
 const logo=(f,a)=>`<div class="logo"><img src="img/${f}" alt="${a}"></div>`;
 // Categorias do catálogo. Para tirar uma, apague a linha dela.
 const CATS=[
-{id:'polpas',n:'Polpas de fruta congeladas',d:`${POLPAS.length} opções para sucos, vitaminas, sobremesas e drinques.`,logo:logo('frutpres.png','Frutpres'),list:`<ul class="pulps">${POLPAS.map(pulp).join('')}</ul>`,pic:trio(['polpa-manga.webp','polpa-morango.webp','polpa-limao.webp'])},
+{id:'polpas',n:'Polpas de fruta congeladas',d:`${POLPAS.length} opções para sucos, vitaminas, sobremesas e drinques.`,logo:logo('frutpres.png','Frutpres'),list:`<ul class="pulps">${POLPAS.map(pulp).join('')}</ul>`,pic:trio(['solta-abacaxi-hortela.webp','solta-acerola.webp','solta-graviola.webp'])},
 {id:'acais',n:'Açaís',d:'Em barra e em potes de três tamanhos.',logo:logo('frutpres.png','Frutpres'),list:`<ul class="prods">${ACAI.map(prod).join('')}</ul>`,pic:trio(['acai-5kg.webp','acai-2l.webp'])},
 {id:'panificacao',n:'Panificação',d:'Pão de queijo e biscoito de queijo congelados.',logo:logo('frutpres.png','Frutpres'),list:`<ul class="prods">${PAES.map(prod).join('')}</ul>`,pic:trio(['pao-de-queijo-400g.webp','pao-de-queijo.webp','biscoito-de-queijo.webp'])},
 {id:'frutas',n:'Frutas congeladas',d:'Morango, amora, mirtilo e framboesa.',logo:logo('artesucos.png','ArteSucos'),list:`<ul class="prods">${FRUTAS.map(prod).join('')}</ul>`,pic:`<svg viewBox="0 0 270 160" aria-hidden="true">${dot(196,54,24,'#4a62b8','#2b3f86')}${dot(226,96,24,'#4a62b8','#2b3f86')}${[[52,44],[78,44],[40,66],[65,66],[90,66],[52,88],[78,88],[65,108]].map(([x,y])=>dot(x,y,15,'#e23a62','#a81a40')).join('')}${[[168,92],[190,96],[157,114],[179,118],[201,118],[168,138],[190,138]].map(([x,y])=>dot(x,y,14,'#43214f','#260d30')).join('')}<path d="M128 152C104 142 92 116 98 98C104 84 118 84 128 90C138 84 152 84 158 98C164 116 152 142 128 152Z" fill="#dc2638"/><path d="M128 92L104 94L114 84L108 74L122 78L128 66L134 78L148 74L142 84L152 94Z" fill="#1c7a22"/>${[[114,106],[128,104],[142,106],[120,122],[136,122],[128,138]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="3" fill="#ffd95a"/>`).join('')}</svg>`},
@@ -442,14 +443,14 @@ $('#road').innerHTML=S.map(([t,p,g])=>`<li><svg viewBox="0 0 280 176" aria-hidde
 
 // Produtos flutuando: [foto, x%, y%, largura%, giro, segundos, profundidade, na frente]
 const boiar=(el,a)=>el.insertAdjacentHTML('beforeend',a.map(([f,x,y,w,r,t,d,z],i)=>`<span class="fl" aria-hidden="true" style="--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--t:${t}s;--a:-${i*1.3}s;--d:${d};--z:${z||1}">${f?`<img src="${foto(f)}" alt="">`:'<i class="gota" style="display:block"></i>'}</span>`).join(''));
-boiar($('#palco'),[['polpa-manga.webp',1,8,21,-14,7,-.10],['gelo-morango.webp',82,2,12,14,6,-.16],['acai-2l.webp',73,70,25,8,8,-.22,3],['polpa-morango.webp',-3,66,23,12,6.5,-.18,3],['pao-de-queijo-400g.webp',45,82,16,-7,7.5,-.26,3],['gelo-agua-de-coco.webp',88,36,11,-10,7,-.08],['polpa-limao.webp',40,-3,17,8,8,-.05],
+boiar($('#palco'),[['solta-abacaxi-hortela.webp',1,8,21,-14,7,-.10],['gelo-morango.webp',82,2,12,14,6,-.16],['acai-2l.webp',73,70,25,8,8,-.22,3],['solta-acerola.webp',-3,66,23,12,6.5,-.18,3],['pao-de-queijo-400g.webp',45,82,16,-7,7.5,-.26,3],['gelo-agua-de-coco.webp',88,36,11,-10,7,-.08],['solta-limao.webp',39,-4,20,8,8,-.05],
 [0,28,3,5,0,5,-.3],[0,70,12,4,0,6,-.35],[0,-2,45,6,0,7,-.3],[0,28,92,4,0,6,-.4],[0,92,64,5,0,8,-.3]]);
-boiar($('.marks a'),[['polpa-uva.webp',-3,56,19,-12,6,0],['polpa-maracuja.webp',84,-8,18,12,7,0]]);
+boiar($('.marks a'),[['solta-uva.webp',-3,56,19,-12,6,0],['solta-abacaxi-hortela.webp',84,-8,18,12,7,0]]);
 const fruta=(x,y,w,r,t,g)=>`<span class="fl" aria-hidden="true" style="--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--t:${t}s;--d:0"><svg viewBox="0 0 100 100">${g}</svg></span>`;
 const baga=(c,d)=>[[34,30],[52,24],[68,34],[26,48],[44,44],[62,50],[34,64],[52,66],[44,82]].map(([x,y])=>dot(x,y,13,c,d)).join('')+'<path d="M50 20C40 4 28 8 26 14c8 0 14 6 24 6s16-6 24-6C72 8 60 4 50 20Z" fill="#2c8a34"/>';
 const mirt=dot(50,52,36,'#5b76cc','#2b3f86')+'<path d="M50 30l5 9 10-1-6 8 6 8-10-1-5 9-5-9-10 1 6-8-6-8 10 1z" fill="#23346f"/>';
 $$('.marks a')[1].insertAdjacentHTML('beforeend',fruta(-4,58,21,-14,6.5,baga('#ef3f68','#a81a40'))+fruta(85,-10,17,10,7,mirt)+fruta(80,68,14,8,6,baga('#6a3f86','#3a1f55'))+fruta(9,-9,11,0,8,mirt));
-$('#esteira').innerHTML=[0,1].map(()=>['polpa-abacaxi.webp','gelo-limao-com-sal.webp','acai-5kg.webp','polpa-goiaba.webp','pao-de-queijo.webp','polpa-acerola.webp','gelo-maca-verde.webp','polpa-laranja.webp','biscoito-de-queijo.webp','polpa-graviola.webp','polpa-caju.webp','gelo-agua-de-coco.webp'].map((f,i)=>`<img src="${foto(f)}" alt="" style="--r:${[-8,6,-4,9][i%4]}deg;--t:${5+i%3}s">`).join('')).join('');
+$('#esteira').innerHTML=[0,1].map(()=>['solta-abacaxi-hortela.webp','gelo-limao-com-sal.webp','acai-5kg.webp','solta-acerola.webp','pao-de-queijo.webp','solta-graviola.webp','gelo-maca-verde.webp','solta-limao.webp','biscoito-de-queijo.webp','solta-uva.webp','solta-acai.webp','gelo-agua-de-coco.webp'].map((f,i)=>`<img src="${foto(f)}" alt="" style="--r:${[-8,6,-4,9][i%4]}deg;--t:${5+i%3}s">`).join('')).join('');
 addEventListener('scroll',()=>$('#palco').style.setProperty('--s',Math.min(scrollY,900)),{passive:true});
 $('#zapf').href=zap('Olá, Global Foods!');
 
